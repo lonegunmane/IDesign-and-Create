@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   BRAND COLOUR TOKENS — Edit these CSS variables to match your logo exactly.
+   Defaults:
+     Navy:  #0A2533
+     Teal:  #0F4C5C
+     Green: #3FA37A
+   ========================================================================== */
+:root {
+  /* Core brand palette */
+  --brand-navy: #0A2533;
+  --brand-teal: #0F4C5C;
+  --brand-green: #3FA37A;
+  --brand-green-hover: #358D69;
+  --brand-green-text-light: #1B6B4D;
+
+  /* Light mode semantic surfaces & ink */
+  --bg-canvas: #F6F8F9;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #ECF1F3;
+  --text-primary: #0A2533;
+  --text-secondary: #39515E;
+  --text-muted: #5B717D;
+  --border-subtle: rgba(10, 37, 51, 0.12);
+  --border-strong: rgba(10, 37, 51, 0.22);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.dark {
+  /* Dark mode semantic surfaces & ink (navy/teal base) */
+  --bg-canvas: #0A2533;
+  --bg-surface: #0F3142;
+  --bg-surface-muted: #143E52;
+  --text-primary: #F2F6F8;
+  --text-secondary: #C6D5DC;
+  --text-muted: #93ABB7;
+  --border-subtle: rgba(242, 246, 248, 0.12);
+  --border-strong: rgba(242, 246, 248, 0.24);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--brand-green);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle studio reveal animation respecting reduced motion */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-studio-in {
+  animation: fadeSlideUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-studio-in {
+    animation: none;
+  }
+}
